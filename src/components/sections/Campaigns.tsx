@@ -46,8 +46,15 @@ export function Campaigns() {
                 <div className="flex items-center justify-between gap-6 border-b border-ink/10 pb-4">
                   <h3 className="flex items-center gap-4">
                     {logo ? (
-                      <span className="grid h-14 w-28 place-items-center rounded-xl bg-[#fff] px-3 py-2">
-                        <Image src={logo.src} alt={brand} width={logo.w} height={logo.h} className="max-h-full w-auto object-contain" />
+                      // Fixed logo height inside a flex chip: a percentage height in a grid cell let tall marks spill out.
+                      <span className="flex h-16 items-center rounded-xl bg-[#fff] px-4 py-2">
+                        <Image
+                          src={logo.src}
+                          alt={brand}
+                          width={logo.w}
+                          height={logo.h}
+                          className="h-12 w-auto max-w-[9rem] object-contain"
+                        />
                       </span>
                     ) : (
                       <span className="font-display text-2xl font-semibold text-ink [font-stretch:112%]">{brand}</span>
