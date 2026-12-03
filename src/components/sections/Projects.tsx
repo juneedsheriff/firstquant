@@ -10,12 +10,21 @@ import { ArrowIcon, buttonStyles } from "../Button";
 const filters = ["All work", "Launch", "Repositioning", "Marketing transformation", "Campaign", "Brand identity"] as const;
 type Filter = (typeof filters)[number];
 
-const HOME_LIMIT = 9;
+/** The projects shown on the home page, in this order (Website Corrections, 29/11/2026). Campaigns have their own section. */
+const HOME_PROJECTS = [
+  "sowparnika-life-on-the-green",
+  "peram-eco-city",
+  "sowparnika-euphoria-in-the-east",
+  "mantri-serenity-infinity",
+  "merusri-antelopes",
+  "merusri-sunscape",
+];
 
-/** Home page section: the first nine projects, with a link to the full list. */
+/** Home page section: six featured projects, with a link to all work. */
 export function Projects() {
+  const featured = HOME_PROJECTS.map((slug) => projects.find((p) => p.slug === slug)).filter((p): p is Project => Boolean(p));
   return (
-    <section id="work" aria-labelledby="work-title" className="bg-mist py-16 md:py-24 lg:py-36">
+    <section id="work" aria-labelledby="work-title" className="bg-white py-16 md:py-24 lg:py-36">
       <div className="container-fq">
         <SectionHeading
           kicker="work"
@@ -23,13 +32,24 @@ export function Projects() {
           title="Project transformations"
           intro="Launches, repositionings and portfolio mandates for Bengaluru developers. Each one started with a business problem, not a campaign brief."
         />
-        <ProjectGrid limit={HOME_LIMIT} />
+        <ul className="mt-8 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+          {featured.map((p) => (
+            <li key={p.slug}>
+              <ProjectCard project={p} />
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 flex justify-center md:mt-12">
+          <Link href="/work" className={buttonStyles.ghostLight}>
+            See all our work <ArrowIcon />
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
 
-/** Filterable three-column grid of project cards. With `limit`, shows that many and links to /work for the rest. */
+/** Filterable grid of project cards, used on the Work page. With `limit`, shows that many and links to /work for the rest. */
 export function ProjectGrid({ limit, compact }: { limit?: number; compact?: boolean }) {
   const [filter, setFilter] = useState<Filter>("All work");
   const all = useMemo(
@@ -83,7 +103,7 @@ export function ProjectGrid({ limit, compact }: { limit?: number; compact?: bool
   );
 }
 
-function ProjectCard({ project: p, priority, compact }: { project: Project; priority?: boolean; compact?: boolean }) {
+export function ProjectCard({ project: p, priority, compact }: { project: Project; priority?: boolean; compact?: boolean }) {
   return (
     <Link
       href={`/work/${p.slug}`}
@@ -111,7 +131,14 @@ function ProjectCard({ project: p, priority, compact }: { project: Project; prio
           <span className="mx-2 text-ice" aria-hidden="true">/</span>
           {p.type}
         </p>
-        <h3 className={`mt-2 font-display font-semibold ${compact ? "text-lg leading-snug sm:text-xl" : "text-xl md:text-2xl"} text-ink [font-stretch:112%]`}>{p.name}</h3>
+        {p.logo && !compact ? (
+          // The project's own logo stands in for its name.
+          <h3 className="mt-3">
+            <Image src={p.logo.src} alt={p.name} width={p.logo.w} height={p.logo.h} className="h-14 w-auto md:h-16" />
+          </h3>
+        ) : (
+          <h3 className={`mt-2 font-display font-semibold ${compact ? "text-lg leading-snug sm:text-xl" : "text-xl md:text-2xl"} text-ink [font-stretch:112%]`}>{p.name}</h3>
+        )}
         <p className={`mt-2 leading-relaxed text-steel ${compact ? "line-clamp-2 hidden text-sm sm:block" : ""}`}>{p.headline}</p>
         <span className={`mt-auto inline-flex items-center gap-2 text-sm ${compact ? "pt-2 sm:pt-4" : "pt-5 md:pt-6"} font-semibold text-cobalt`}>
           Read case study

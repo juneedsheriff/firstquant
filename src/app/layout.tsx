@@ -4,7 +4,6 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { leaders, site } from "@/lib/content";
-import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
 
 // Self-hosted variable fonts (SIL Open Font License) — no build-time network access needed.
@@ -25,10 +24,13 @@ const hanken = localFont({
   display: "swap",
 });
 
+// Page title as specified in Website Corrections (29/11/2026).
+const pageTitle = "FIRST QUANT | Real Estate Transformation & Strategic Growth Partner for Developers & Builders";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.tagline}`,
+    default: pageTitle,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -48,19 +50,19 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} | ${site.tagline}`,
+    title: pageTitle,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.tagline}`,
+    title: pageTitle,
     description: site.description,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050e24",
+  themeColor: "#071a63",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -82,11 +84,7 @@ const orgSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // suppressHydrationWarning: the theme script sets data-theme on <html> before React loads.
-    <html lang="en-IN" className={`${archivo.variable} ${hanken.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
-      </head>
+    <html lang="en-IN" className={`${archivo.variable} ${hanken.variable}`}>
       <body>
         <noscript>
           <style>{`[data-reveal],.anim-rise{opacity:1!important;transform:none!important}`}</style>

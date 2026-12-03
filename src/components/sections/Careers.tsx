@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { MapPin } from "lucide-react";
+import { PinIcon } from "../icons";
 import { careers } from "@/lib/content";
 import { SectionHeading } from "../SectionHeading";
 import { Reveal } from "../Reveal";
@@ -49,7 +49,7 @@ export function Careers() {
                       <span className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ice/70">
                         <span>{r.team}</span>
                         <span className="inline-flex items-center gap-1.5">
-                          <MapPin aria-hidden="true" className="size-3.5" /> {r.location}
+                          <PinIcon className="size-3.5" /> {r.location}
                         </span>
                         <span>{r.type}</span>
                       </span>

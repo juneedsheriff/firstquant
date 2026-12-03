@@ -63,6 +63,19 @@ export default async function ProjectPage({ params }: Props) {
       </PageHero>
 
       <article className="bg-mist py-12 md:py-16">
+        {p.stats ? (
+          <div className="container-fq mb-10 md:mb-14">
+            <p className="text-sm font-semibold text-cobalt">Commercial achievement</p>
+            <dl className="mt-4 grid gap-px overflow-hidden rounded-2xl bg-ink/10 sm:grid-cols-3">
+              {p.stats.map((s) => (
+                <div key={s.label} className="bg-white p-6 md:p-8">
+                  <dd className="font-display text-4xl font-semibold tabular-nums tracking-tight text-ink [font-stretch:115%] md:text-5xl">{s.value}</dd>
+                  <dt className="mt-2 text-steel">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ) : null}
         <div className="container-fq grid gap-10 md:gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-ice">
@@ -71,6 +84,30 @@ export default async function ProjectPage({ params }: Props) {
 
             <h2 className="display-md mt-10 md:mt-14 text-ink">What we did</h2>
             <p className="mt-4 text-lg leading-relaxed text-steel">{p.summary}</p>
+
+            {p.journey ? (
+              <>
+                <h2 className="display-md mt-10 text-ink md:mt-14">Project transformation journey</h2>
+                <p className="mt-3 font-display text-xl font-semibold text-cobalt [font-stretch:112%]">{p.journey.title}</p>
+                <div className="mt-4 space-y-4 text-lg leading-relaxed text-steel">
+                  {p.journey.intro.map((x) => (
+                    <p key={x.slice(0, 24)}>{x}</p>
+                  ))}
+                  {p.journey.lead ? <p className="text-ink">{p.journey.lead}</p> : null}
+                </div>
+                <ol className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+                  {p.journey.stages.map((st, i) => (
+                    <li key={st.title} className="grid gap-2 py-5 sm:grid-cols-[3rem_1fr]">
+                      <span className="text-sm font-semibold tabular-nums text-signal">{String(i + 1).padStart(2, "0")}</span>
+                      <div>
+                        <p className="font-display text-lg font-semibold text-ink [font-stretch:112%]">{st.title}</p>
+                        <p className="mt-1 leading-relaxed text-steel">{st.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            ) : null}
 
             {p.challenge ? (
               <>
@@ -97,7 +134,7 @@ export default async function ProjectPage({ params }: Props) {
           <aside className="space-y-6 lg:col-span-4 lg:col-start-9">
             <div className="rounded-2xl bg-white p-6 sm:p-8">
               <Rail className="mb-5" dots={6} />
-              <h2 className="text-lg font-semibold text-ink">Scope</h2>
+              <h2 className="text-lg font-semibold text-ink">{p.journey ? "Our job scope" : "Scope"}</h2>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {p.scope.map((s) => (
                   <li key={s} className="rounded-full bg-mist px-3.5 py-1.5 text-sm text-ink">{s}</li>
@@ -116,7 +153,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             {p.facts ? (
               <div className="rounded-2xl bg-midnight p-6 sm:p-8 text-white">
-                <h2 className="text-lg font-semibold">{p.type === "Marketing transformation" ? "FY23–24 and FY24–25" : "Project facts"}</h2>
+                <h2 className="text-lg font-semibold">{p.type === "Marketing transformation" ? "FY23–24 and FY24–25" : p.journey ? "Project information" : "Project facts"}</h2>
                 <dl className="mt-5 divide-y divide-white/10">
                   {p.facts.map((f) => (
                     <div key={f.label} className="flex items-baseline justify-between gap-6 py-3.5">

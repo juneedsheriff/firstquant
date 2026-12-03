@@ -61,7 +61,7 @@ export function Leadership({ variant = "home" }: { variant?: "home" | "page" }) 
         <SectionHeading kicker="leadership" id="leadership-title" title="Leadership" intro={intro} />
         <ul className="mt-10 grid gap-10 md:mt-16 md:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-6">
           {leaders.map((l, i) => (
-            <Reveal as="li" key={l.name} delay={i * 100} className={i === 1 ? "lg:mt-20" : ""}>
+            <Reveal as="li" key={l.name} delay={i * 100}>
               <Portrait leader={l} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw" />
               <h3 className="mt-6 font-display text-2xl font-semibold text-ink [font-stretch:112%]">{l.name}</h3>
               <p className="mt-1 text-steel">{l.role}</p>

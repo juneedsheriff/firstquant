@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon, buttonStyles } from "../Button";
 import { EnquiryLink } from "../EnquiryLink";
+import { HeroSlideshow } from "../HeroSlideshow";
 
 export function Hero() {
   return (
@@ -18,12 +19,16 @@ export function Hero() {
         />
       </div>
 
-      <div className="container-fq grid min-h-[100svh] items-end gap-10 pb-14 pt-28 md:gap-12 md:pb-16 md:pt-36 lg:grid-cols-12 lg:gap-10 lg:pb-20">
-        <div className="lg:col-span-7 lg:pb-6">
-          <p className="anim-rise mb-6 max-w-md md:mb-8 text-[0.95rem] leading-relaxed text-ice/70" style={{ animationDelay: "0ms" }}>
+      {/*
+        One screen on laptops and desktops: the section is exactly the viewport tall, the headline scales
+        with the smaller of width and height, and the slideshow's height is tied to the viewport.
+      */}
+      <div className="container-fq grid gap-8 pb-10 pt-24 md:gap-10 md:pt-28 lg:h-[100svh] lg:min-h-[38rem] lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-8 lg:pt-24">
+        <div className="lg:col-span-7">
+          <p className="anim-rise mb-4 max-w-md text-[0.95rem] leading-relaxed text-ice/70 md:mb-5" style={{ animationDelay: "0ms" }}>
             Strategic growth partners for real estate developers. The transformation vertical of Brim First, based in Bengaluru.
           </p>
-          <h1 id="hero-title" className="display-xl">
+          <h1 id="hero-title" className="display-xl text-[clamp(2.4rem,min(6vw,8.5svh),6.25rem)]">
             <span className="anim-rise block" style={{ animationDelay: "60ms" }}>
               Projects into brands.
             </span>
@@ -32,13 +37,13 @@ export function Hero() {
             </span>
           </h1>
           <p
-            className="anim-rise mt-6 max-w-xl text-lg md:mt-8 leading-relaxed text-ice/80 md:text-xl"
+            className="anim-rise mt-5 max-w-xl text-lg font-medium leading-relaxed text-ice/90 md:mt-6 md:text-[1.35rem] md:leading-[1.6]"
             style={{ animationDelay: "180ms" }}
           >
             We don’t sell properties. We sit alongside your leadership team and take ownership of a project’s
             journey, from land and feasibility to launch, sales and sold out.
           </p>
-          <div className="anim-rise mt-8 flex flex-wrap gap-3 md:mt-10" style={{ animationDelay: "240ms" }}>
+          <div className="anim-rise mt-6 flex flex-wrap gap-3 md:mt-8" style={{ animationDelay: "240ms" }}>
             <EnquiryLink type="developer" className={buttonStyles.primary}>
               Discuss your project
               <ArrowIcon />
@@ -49,32 +54,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative lg:col-span-5">
-          <div className="anim-reveal relative aspect-[4/3] overflow-hidden rounded-xl sm:aspect-[16/11] sm:rounded-2xl lg:aspect-[4/5]" style={{ animationDelay: "120ms" }}>
-            <Image
-              src="/images/architecture/facade-tower.jpg"
-              alt="Looking up at a tower façade of staggered glass and white balconies"
-              fill
-              priority
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-
-          {/* The proof point sits under the photo like a caption, not floating over it. */}
-          <Link
-            href="/work/sowparnika-life-on-the-green"
-            className="anim-rise group mt-5 flex items-baseline gap-4 border-t border-white/15 pt-4"
-            style={{ animationDelay: "300ms" }}
-          >
-            <span className="font-display text-3xl font-semibold tabular-nums tracking-tight [font-stretch:115%]">100%</span>
-            <span className="text-sm leading-relaxed text-ice/75">
-              of Life on the Green sold within nine months of launch.{" "}
-              <span className="whitespace-nowrap font-semibold text-white underline decoration-signal decoration-2 underline-offset-4 transition-colors group-hover:text-signal">
-                Read the case study
-              </span>
-            </span>
-          </Link>
+        <div className="anim-reveal lg:col-span-5" style={{ animationDelay: "120ms" }}>
+          <HeroSlideshow />
         </div>
       </div>
     </section>

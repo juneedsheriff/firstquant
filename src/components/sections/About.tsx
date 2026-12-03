@@ -2,8 +2,6 @@ import Image from "next/image";
 import { Kicker } from "../SectionHeading";
 import { Reveal } from "../Reveal";
 
-const beliefs = ["Every project has value.", "Every brand has potential.", "Every market has opportunity."];
-
 const mandate = [
   "Business strategy",
   "Product positioning",
@@ -52,17 +50,16 @@ export function About() {
           </Reveal>
 
           <Reveal className="relative lg:col-span-5 lg:pl-6" delay={150}>
-            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl">
               <Image
-                src="/images/architecture/cantilever.jpg"
-                alt="A cantilevered concrete building with stacked balconies, in black and white"
+                src="/images/whoweare.jpeg"
+                alt="The First Quant team in a strategy meeting, with a colleague presenting results on screen"
                 fill
-                sizes="(min-width: 1024px) 36vw, 100vw"
-                className="object-cover grayscale"
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover object-[50%_60%]"
               />
-              <div aria-hidden="true" className="absolute inset-0 bg-cobalt/25 mix-blend-multiply" />
             </div>
-            <figure className="relative -mt-24 ml-6 mr-0 rounded-2xl bg-midnight p-6 sm:p-8 text-white shadow-[0_8px_24px_color-mix(in_oklab,var(--color-midnight)_12%,transparent)] md:-mt-32 md:ml-12">
+            <figure className="relative -mt-8 ml-6 mr-0 rounded-2xl bg-midnight p-6 sm:p-8 text-white shadow-[0_8px_24px_color-mix(in_oklab,var(--color-midnight)_12%,transparent)] md:-mt-10 md:ml-12">
               <blockquote>
                 <p className="font-display text-2xl font-semibold leading-snug [font-stretch:110%]">
                   Success is never determined by location alone. It’s shaped by strategy, perception, timing and
@@ -74,16 +71,6 @@ export function About() {
           </Reveal>
         </div>
 
-        <Reveal className="mt-14 md:mt-24 grid gap-px overflow-hidden rounded-2xl bg-ink/10 md:grid-cols-3">
-          {beliefs.map((b) => (
-            <p
-              key={b}
-              className="bg-mist px-2 py-8 font-display text-2xl font-semibold text-ink [font-stretch:112%] md:px-8 md:py-12 md:text-3xl"
-            >
-              {b}
-            </p>
-          ))}
-        </Reveal>
       </div>
     </section>
   );

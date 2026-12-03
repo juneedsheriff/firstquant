@@ -6,9 +6,9 @@ export function ClientLogos() {
   // Two identical sets: the track slides left by exactly one set, then repeats without a jump.
   const sets = [0, 1];
   return (
-    <section aria-label="Brands we've worked with" className="logo-strip border-b border-ink/10 bg-white">
+    <section aria-label="Brands we have transformed" className="logo-strip border-b border-ink/10 bg-white">
       <div className="container-fq flex flex-col gap-5 py-8 md:flex-row md:items-center md:gap-10 md:py-10">
-        <p className="shrink-0 text-sm font-semibold text-steel md:w-40 md:leading-snug">Brands we’ve worked with</p>
+        <p className="shrink-0 text-sm font-semibold text-steel md:w-40 md:leading-snug">Brands we have transformed</p>
 
         <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
           <div className="anim-logos flex w-max">

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { CloseIcon, MenuIcon } from "./icons";
 import { navigation } from "@/lib/content";
 import { Logo } from "./Logo";
 import { EnquiryLink } from "./EnquiryLink";
@@ -104,7 +104,7 @@ export function Header() {
             aria-label={open ? "Close menu" : "Open menu"}
             className="inline-flex size-11 items-center justify-center rounded-full border border-white/20 text-white lg:hidden"
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>
       </div>

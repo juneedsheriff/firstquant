@@ -21,9 +21,9 @@ type Track = {
 const tracks: Track[] = [
   {
     title: "Architecture and development",
-    note: "Land to construction",
+    note: "Land to design",
     // Not the "architecture begins with the market" line: What we do already opens with it.
-    summary: "From land evaluation and feasibility through design, documentation and construction.",
+    summary: "From land evaluation and feasibility through concept, design efficiency and design development.",
     groups: architecture.groups,
     Graphic: ArchitectureGraphic,
     work: { name: "Sunscape, Merusri Developers", href: "/work/merusri-sunscape" },
