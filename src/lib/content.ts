@@ -261,8 +261,21 @@ export type Project = {
   logo?: { src: string; w: number; h: number };
   /** Key figures shown in a row under the case-study header. */
   stats?: { value: string; label: string }[];
-  /** How the project's positioning and communication evolved, stage by stage. */
-  journey?: { title: string; intro: string[]; lead?: string; stages: { title: string; body: string }[] };
+  /** Heading above the stats (default "Commercial achievement"); `statsNote` is a caveat shown below them. */
+  statsTitle?: string;
+  statsNote?: string;
+  /**
+   * How the project's positioning and communication evolved, stage by stage.
+   * `challenge` opens it ("The market challenge"); `outcome` closes it ("The transformation").
+   */
+  journey?: {
+    title: string;
+    challenge?: string[];
+    intro: string[];
+    lead?: string;
+    stages: { title: string; body: string }[];
+    outcome?: string;
+  };
   /** Visual case study shown below the write-up, in order (mirrors the Behance layout). */
   story?: StoryBlock[];
 };
@@ -331,45 +344,114 @@ export const projects: Project[] = [
     slug: "sowparnika-euphoria-in-the-east",
     name: "Euphoria in the East",
     developer: "Sowparnika Projects",
-    location: "Whitefield, East Bengaluru",
+    location: "Doddagattiganabbe, NH 648, Bengaluru East",
     type: "Launch",
     image: "/images/projects/euphoria-in-the-east.jpg",
     logo: { src: "/images/logos/euphoria-in-the-east.png", w: 357, h: 113 },
     link: "https://www.behance.net/gallery/233068295/Euphoria-In-the-East",
-    headline: "Turning an unfamiliar corridor into a destination buyers asked for by name.",
+    // Case study per Project Case Study.docx (03/12/2026).
+    headline: "Creating a new residential destination. Redefining a micro-market.",
     summary:
-      "We crafted the brand positioning and go-to-market strategy behind one of Sowparnika’s most recognised launches, and built a new micro-market identity for East Bengaluru in the process.",
-    challenge:
-      "The project sat in an emerging corridor with little market recognition. We had to build confidence in an unfamiliar location while creating demand in a highly competitive East Bengaluru market.",
-    scope: ["Micro-market identity", "Brand positioning", "GTM strategy", "Integrated marketing"],
-    impact: [
-      "4,000+ qualified enquiries from an integrated marketing strategy",
-      "95% inventory absorption within two years of launch",
-      "Flagship 2 BHK starting price raised from ₹73 L to ₹81 L",
-      "“The New Whitefield is Rising” was later echoed in other developers’ communication across the corridor",
+      "A successful market entry for Sowparnika’s first high-rise development, launched in June 2024, establishing strong consumer interest in a previously unexplored residential micro-market.",
+    scope: [
+      "Go-to-market strategy and product positioning",
+      "Micro-market branding and location strategy",
+      "Media planning and buying",
+      "Digital marketing and performance campaigns",
+      "Outdoor and brand communications",
+      "Sales and presales process structuring",
     ],
-    metric: { value: "95%", label: "absorbed in 2 years" },
+    stats: [
+      { value: "70%", label: "Inventory sold by March 2025, within the first financial year of launch" },
+      { value: "1,102", label: "Total residential units" },
+      { value: "Jun 2024 – Mar 2025", label: "Achievement timeline" },
+    ],
+    facts: [
+      { label: "Developer", value: "Sowparnika Projects" },
+      { label: "Development area", value: "8.6 acres" },
+      { label: "Total inventory", value: "1,102 units" },
+      { label: "Development", value: "G+14 floors" },
+      { label: "Configurations", value: "1, 2 and 3 BHK" },
+      { label: "Project type", value: "High-rise residential" },
+      { label: "Location", value: "Doddagattiganabbe, NH 648" },
+      { label: "Launch", value: "June 2024" },
+    ],
+    journey: {
+      title: "From an unknown location to New Whitefield",
+      challenge: [
+        "Doddagattiganabbe was an emerging stretch along NH 648, with limited residential development and low consumer familiarity. Connectivity through Whitefield involved navigating the Hope Farm railway crossing, making location acceptance a significant marketing challenge.",
+      ],
+      intro: [
+        "Whitefield had already established itself as a major IT and residential hub, attracting strong employment demand and witnessing significant property price appreciation. However, rising prices and congestion were creating opportunities for emerging residential destinations around it.",
+      ],
+      lead: "The transformation:",
+      stages: [
+        {
+          title: "New Whitefield is rising by Sowparnika.",
+          body: "Instead of positioning the project as an extension or an off-Whitefield development, we created an entirely new location identity. It transformed an unfamiliar stretch into an emerging residential destination, creating curiosity, improving market recall and giving Euphoria in the East a distinctive identity at launch.",
+        },
+      ],
+      outcome:
+        "The campaign became the foundation of the project’s market entry and helped establish consumer interest in the new micro-market.",
+    },
+    metric: { value: "70%", label: "sold within the first financial year" },
   },
   {
     slug: "peram-eco-city",
     name: "Eco City",
     developer: "Peram Group",
-    location: "East Bengaluru",
-    type: "Launch",
+    location: "Hoskote, Bengaluru",
+    type: "Repositioning",
     image: "/images/projects/peram-eco-city.jpg",
     link: "https://www.behance.net/gallery/258783767/Peram-Ecocity",
-    headline: "Launching one of East Bengaluru’s largest integrated villa communities.",
+    // Case study per Project Case Study.docx (03/12/2026).
+    headline: "The Capital of Hoskote rises. From plotted development to a premium villa destination.",
     summary:
-      "We built the complete launch strategy: business planning, product positioning, the pricing framework, communication, campaigns, digital, sales architecture and the channel partner ecosystem.",
-    scope: ["Product positioning", "Launch strategy", "Brand narrative", "GTM planning", "Premium customer experience"],
-    facts: [
-      { label: "Land", value: "48 acres" },
-      { label: "Villas", value: "871 units" },
-      { label: "Amenities", value: "90+" },
-      { label: "Configurations", value: "8 villa types" },
-      { label: "Price range", value: "₹2.18 Cr – ₹2.88 Cr" },
+      "We transitioned the project’s market proposition from a plotted development to a premium villa community, creating a new destination identity and introducing a differentiated investment narrative through CIP, the Capital Investment Plan.",
+    scope: [
+      "Product repositioning and market entry strategy",
+      "Project naming and code name conceptualisation",
+      "Brand positioning and communication architecture",
+      "Launch strategy and campaign sequencing",
+      "CIP conceptualisation and unveiling strategy",
     ],
-    metric: { value: "871", label: "villas on 48 acres" },
+    statsTitle: "Strategic achievement",
+    stats: [
+      { value: "48 acres", label: "Integrated development, repositioned" },
+      { value: "450+", label: "Villas, proposed residential inventory" },
+      { value: "4 BHK", label: "Plus home theatre: the premium villa proposition" },
+    ],
+    facts: [
+      { label: "Developer", value: "Peram Group" },
+      { label: "Location", value: "Hoskote, Bengaluru" },
+      { label: "Land area", value: "48 acres" },
+      { label: "Inventory", value: "450+ villas" },
+      { label: "Configuration", value: "4 BHK + home theatre" },
+      { label: "Project category", value: "Premium villa community" },
+      { label: "Go-to-market concept", value: "The Capital of Hoskote Rises" },
+    ],
+    journey: {
+      title: "From a land investment to the Capital of Hoskote",
+      challenge: [
+        "Originally introduced as a plotted development, Eco City required a complete shift in market perception as it evolved into a premium villa community.",
+        "The challenge was to communicate this transformation while preserving the investment confidence and value perception of existing plot buyers.",
+      ],
+      intro: [],
+      lead: "We rolled out the repositioning in two phases:",
+      stages: [
+        {
+          title: "Creating a destination: The Capital of Hoskote Rises.",
+          body: "Rather than introducing the project as another villa development in Hoskote, we created a larger destination narrative. The code name was conceptualised to establish Eco City as a landmark development, generate market curiosity and create an aspirational identity for the emerging Hoskote residential corridor.",
+        },
+        {
+          title: "Unveiling the investment proposition: CIP, the Capital Investment Plan.",
+          body: "Having established the destination identity, we moved the communication from creating awareness to communicating investment opportunity, positioning the villa development as a strategic investment. The unveiling connected the project’s transformation, the value proposition for earlier investors and the opportunity to own a home in a premium villa community.",
+        },
+      ],
+      outcome:
+        "From selling the idea of a plotted investment to creating the aspiration of owning a premium villa in an emerging destination, the go-to-market strategy gave Eco City a new identity, a stronger investment narrative and a differentiated market entry.",
+    },
+    metric: { value: "48 acres", label: "repositioned as a villa destination" },
   },
   {
     slug: "merusri-antelopes",
@@ -394,14 +476,57 @@ export const projects: Project[] = [
     slug: "merusri-sunscape",
     name: "Sunscape",
     developer: "Merusri Developers",
-    location: "Bengaluru",
+    location: "IVC Road, North Bengaluru",
     type: "Launch",
     image: "/images/projects/merusri-sunscape.jpg",
     link: "https://www.behance.net/gallery/237117349/Merusri-Sunscape",
-    headline: "A complete launch framework for a premium villa community.",
+    // Case study per Project Case Study.docx (03/12/2026).
+    headline: "Flight to Light. Conceptualising a brand. Architecting a market entry.",
     summary:
-      "We conceptualised the full launch framework: market positioning, campaign architecture, the customer experience journey and integrated communication.",
-    scope: ["Product positioning", "Launch strategy", "Brand narrative", "GTM planning", "Premium customer experience"],
+      "We built the launch strategy for a boutique villa development in North Bengaluru, from positioning and brand architecture to the Flight to Light code name, campaign direction and integrated communications.",
+    scope: [
+      "Go-to-market strategy and launch planning",
+      "Product positioning and brand architecture",
+      "Code name conceptualisation: Flight to Light",
+      "Campaign strategy and creative direction",
+      "Integrated marketing communications",
+    ],
+    stats: [
+      { value: "₹250+ Cr", label: "Anticipated gross development value" },
+      { value: "76", label: "Villas, total project inventory" },
+      { value: "52", label: "Villas in the Phase 1 release" },
+      { value: "2.35 L sq. ft.", label: "Published saleable area" },
+    ],
+    statsNote: "These are project launch-scale figures, not sales revenue generated by the campaign.",
+    facts: [
+      { label: "Developer", value: "Merusri Developers" },
+      { label: "Location", value: "IVC Road, Bengaluru" },
+      { label: "Land area", value: "5.39 acres" },
+      { label: "Total inventory", value: "76 villas" },
+      { label: "Configurations", value: "3 and 4 bed" },
+      { label: "Project format", value: "Boutique villa residences" },
+      { label: "Clubhouse", value: "12,000 sq. ft." },
+    ],
+    journey: {
+      title: "From a project brief to a distinctive brand identity",
+      intro: [
+        "For a boutique villa development in North Bengaluru, the opportunity was to create a differentiated identity beyond conventional luxury villa communication.",
+        "We built the launch strategy around the project’s strongest lifestyle attributes: natural light, openness, ventilation, green spaces and exclusive community living.",
+      ],
+      stages: [
+        {
+          title: "The brand concept: Flight to Light.",
+          body: "We introduced Flight to Light as the launch code name, a brand narrative about moving towards a brighter, more fulfilling way of life, translated into a visual and communication identity inspired by flight, light and the freedom of nature.",
+        },
+        {
+          title: "The positioning: Plan your life where light leads.",
+          body: "The campaign centred on boutique villa living: 76 exclusive 3 and 4 bed residences across 5.39 acres, spaces designed for natural light and ventilation, a 12,000 sq. ft. clubhouse with curated amenities, nature-integrated planning and landscaped greens, and a format that balances villa privacy with gated community living.",
+        },
+      ],
+      outcome:
+        "The campaign established a distinct identity for Merusri Sunscape, translating its architectural and lifestyle proposition into a cohesive launch narrative for North Bengaluru’s luxury residential market.",
+    },
+    metric: { value: "₹250+ Cr", label: "project GDV launched" },
   },
   {
     slug: "sowparnika-rhythm-of-rain",
@@ -624,15 +749,47 @@ export const projects: Project[] = [
   },
   {
     slug: "mantri-serenity-infinity",
-    name: "Serenity: Infinity with Serenity",
+    name: "Mantri Serenity",
     developer: "Mantri Developers",
-    type: "Campaign",
+    location: "Kanakapura Main Road, Bengaluru",
+    type: "Repositioning",
     image: "/images/projects/mantri-serenity-infinity.jpg",
     link: "https://www.behance.net/gallery/155768853/Mantri-Serenity-INFINITY-WITH-SERENITY",
-    headline: "Infinity with Serenity: the campaign for Mantri Serenity.",
-    summary: "Campaign creative and advertising for Mantri Serenity under the line “Infinity with Serenity”.",
-    scope: ["Campaign creative", "Illustration", "Advertising"],
-  },
+    // Case study per Project Case Study.docx (03/12/2026).
+    headline: "From a decade of stagnation to renewed consumer confidence.",
+    summary:
+      "We led the revival of Mantri Serenity after the SBI SWAMIH Fund intervention: a PR exercise to restore trust, then the “Infinity happens at Mantri Serenity” campaign that reintroduced the project to buyers.",
+    scope: ["Strategic PR", "Brand revival strategy", "Campaign concept: Infinity", "Advertising"],
+    facts: [
+      { label: "Developer", value: "Mantri Developers" },
+      { label: "Launched", value: "2010" },
+      { label: "Revival", value: "SBI SWAMIH Fund-backed" },
+      { label: "Mantri Mall", value: "18 metres" },
+      { label: "ISKCON Temple", value: "75 metres" },
+      { label: "Metro station", value: "100 metres" },
+      { label: "Clubhouse", value: "70,000 sq. ft." },
+    ],
+    journey: {
+      title: "Restoring credibility, then reintroducing the project",
+      challenge: [
+        "Launched in 2010, Mantri Serenity faced a construction standstill spanning nearly a decade. Following the Government of India’s SWAMIH Fund intervention, the project entered its revival phase.",
+        "The biggest challenge was no longer simply selling homes. It was restoring the confidence of existing homebuyers, rebuilding market credibility and convincing prospective customers that the project was back on track.",
+      ],
+      intro: [],
+      lead: "We worked in two phases:",
+      stages: [
+        {
+          title: "Restoring trust through credibility.",
+          body: "A strategic PR exercise brought together key stakeholders: Mantri Group founder Mr. Sushil Mantri, SBI SWAMIH Fund leadership Mr. Abdul Razak, Bengaluru South MP Mr. Tejasvi Surya and representatives of the Mantri Serenity Residents’ Welfare Association. It generated prominent online news coverage, communicating the revival and reinforcing confidence in the project’s completion.",
+        },
+        {
+          title: "The brand revival campaign: Infinity happens at Mantri Serenity.",
+          body: "The campaign reconnected buyers with the project’s lifestyle advantages: Mantri Mall 18 metres away, ISKCON Temple at 75 metres, the metro station at 100 metres, a 70,000 sq. ft. clubhouse and an SBI SWAMIH Fund-backed revival. Connecting them through the idea of infinity shifted the conversation from the project’s past to its future.",
+        },
+      ],
+      outcome:
+        "From rebuilding confidence among existing homebuyers to reintroducing the project to prospective customers, the communication strategy repositioned Mantri Serenity around credibility, connectivity and renewed possibilities.",
+    },  },
   {
     slug: "axis-aspira-fully-furnished",
     name: "Aspira: Move In with Only Your Luggage",
