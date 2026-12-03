@@ -1,16 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { architecture, transformations } from "@/lib/content";
+import { transformations } from "@/lib/content";
 import { SectionHeading } from "../SectionHeading";
-import { ArrowIcon } from "../Button";
 
-const principles = architecture.tagline
-  .split(".")
-  .map((part) => part.trim())
-  .filter(Boolean);
 
 /** How long each transformation stays before the next one slides in. */
 const DWELL_MS = 4200;
@@ -214,43 +207,6 @@ export function Services() {
         </div>
       </div>
 
-      <div id="architecture" className="container-fq scroll-mt-24 pt-16 md:pt-24 lg:pt-32">
-        <div className="grid items-end gap-8 lg:grid-cols-12">
-          <h3 className="display-md text-ink lg:col-span-7">{architecture.title}</h3>
-          <p className="text-lg leading-relaxed text-ink lg:col-span-5">{architecture.paragraphs[0]}</p>
-        </div>
-
-        <ul className="mt-10 grid divide-y divide-ink/10 border-y border-ink/10 md:mt-14 md:grid-cols-3 md:divide-x md:divide-y-0">
-          {principles.map((principle) => (
-            <li key={principle} className="py-6 md:px-8 md:py-8 first:md:pl-0 last:md:pr-0">
-              <p className="font-display text-2xl font-semibold leading-snug text-ink [font-stretch:112%] lg:text-3xl">
-                {principle}.
-              </p>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-10 grid items-start gap-8 md:mt-14 lg:grid-cols-12 lg:gap-16">
-          <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:col-span-5">
-            <Image
-              src="/images/architecture/glass-tower.jpg"
-              alt="A glass office tower rising against a pale sky"
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover grayscale"
-            />
-            <div aria-hidden="true" className="absolute inset-0 bg-cobalt/25 mix-blend-multiply" />
-          </figure>
-          <div className="space-y-4 text-lg leading-relaxed text-steel lg:col-span-6 lg:col-start-7">
-            {architecture.paragraphs.slice(1).map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            <Link href="/#core-services" className="group mt-4 inline-flex items-center gap-2 py-2 font-semibold text-cobalt">
-              See the architecture services <ArrowIcon />
-            </Link>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }

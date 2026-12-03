@@ -1,4 +1,5 @@
-import { Check } from "lucide-react";
+import { CheckIcon } from "../icons";
+import Image from "next/image";
 import { channelPartner, leadershipExperience } from "@/lib/content";
 import { SectionHeading } from "../SectionHeading";
 import { Reveal } from "../Reveal";
@@ -20,10 +21,11 @@ export function Network() {
           {/* Client logos live in the strip below the hero, so this card covers the leadership's track record only. */}
           <Reveal className="flex flex-col rounded-2xl bg-mist p-8 md:p-12 lg:col-span-7">
             <h3 className="text-xl font-semibold text-ink">Our leadership’s experience spans</h3>
-            <ul className="mt-6 grid gap-px overflow-hidden rounded-xl bg-ink/10 sm:grid-cols-2">
-              {leadershipExperience.map((n) => (
-                <li key={n} className="bg-mist py-5 font-display text-xl font-semibold text-ink/85 [font-stretch:115%] sm:px-6 sm:[&:last-child:nth-child(odd)]:col-span-2 md:text-2xl">
-                  {n}
+            {/* Builder logos on white tiles, so they read clearly on the blue section. */}
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
+              {leadershipExperience.map((b) => (
+                <li key={b.name} className="grid h-24 place-items-center rounded-xl bg-[#fff] px-5 py-4 md:h-28">
+                  <Image src={b.logo.src} alt={b.name} width={b.logo.w} height={b.logo.h} className="max-h-full w-auto max-w-full object-contain" />
                 </li>
               ))}
             </ul>
@@ -36,7 +38,7 @@ export function Network() {
               {channelPartner.benefits.map((b) => (
                 <li key={b} className="flex gap-3">
                   <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-white/15">
-                    <Check aria-hidden="true" className="size-3.5" />
+                    <CheckIcon />
                   </span>
                   {b}
                 </li>

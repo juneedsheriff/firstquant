@@ -1,7 +1,7 @@
 "use client";
 
 import { cloneElement, useEffect, useId, useRef, useState } from "react";
-import { CheckCircle2, Loader2, Mail, MapPin, Phone } from "lucide-react";
+import { CheckCircleIcon, MailIcon, PhoneIcon, PinIcon, SpinnerIcon } from "../icons";
 import { site } from "@/lib/content";
 import { enquiryTypes, projectStages, validateEnquiry, type EnquiryPayload, type EnquiryTypeId, type FieldErrors } from "@/lib/enquiry";
 import { ENQUIRY_EVENT } from "../EnquiryLink";
@@ -123,15 +123,15 @@ export function Contact() {
 
           <ul className="mt-12 space-y-5 text-ink">
             <li className="flex items-center gap-4">
-              <span className="grid size-11 place-items-center rounded-full bg-mist text-cobalt"><Mail aria-hidden="true" className="size-5" /></span>
+              <span className="grid size-11 place-items-center rounded-full bg-mist text-cobalt"><MailIcon /></span>
               <a href={`mailto:${site.email}`} className="font-semibold hover:text-cobalt">{site.email}</a>
             </li>
             <li className="flex items-center gap-4">
-              <span className="grid size-11 place-items-center rounded-full bg-mist text-cobalt"><Phone aria-hidden="true" className="size-5" /></span>
+              <span className="grid size-11 place-items-center rounded-full bg-mist text-cobalt"><PhoneIcon /></span>
               <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="font-semibold hover:text-cobalt">{site.phone}</a>
             </li>
             <li className="flex items-center gap-4">
-              <span className="grid size-11 place-items-center rounded-full bg-mist text-cobalt"><MapPin aria-hidden="true" className="size-5" /></span>
+              <span className="grid size-11 place-items-center rounded-full bg-mist text-cobalt"><PinIcon /></span>
               <span className="font-semibold">{site.address}</span>
             </li>
           </ul>
@@ -140,7 +140,7 @@ export function Contact() {
         <div className="rounded-2xl bg-mist p-6 sm:p-8 md:p-12 lg:col-span-7">
           {status === "sent" ? (
             <div role="status" className="flex min-h-[28rem] flex-col items-start justify-center">
-              <CheckCircle2 aria-hidden="true" className="size-12 text-cobalt" />
+              <CheckCircleIcon className="size-12 text-cobalt" />
               <h3 className="display-md mt-6 text-ink">Enquiry sent</h3>
               <p className="mt-3 max-w-md text-lg text-steel">
                 Thanks, {data.name.split(" ")[0]}. We’ve received your enquiry and will reply to {data.email} within two working days.
@@ -277,7 +277,7 @@ export function Contact() {
               >
                 {status === "sending" ? (
                   <>
-                    <Loader2 aria-hidden="true" className="size-4 animate-spin" /> Sending…
+                    <SpinnerIcon className="size-4 animate-spin" /> Sending…
                   </>
                 ) : (
                   copy.button

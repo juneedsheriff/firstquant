@@ -49,10 +49,10 @@ const Caption = ({ x, y, children, anchor = "start" }: { x: number; y: number; c
 
 /** Site plan and elevation, with the six stages from land to construction. */
 export function ArchitectureGraphic({ shown }: { shown: boolean }) {
-  const stages = ["Land", "Concept", "Efficiency", "Design", "Documents", "Construction"];
+  const stages = ["Land", "Concept", "Efficiency", "Design"];
   const floors = 10;
   return (
-    <Frame label="Blueprint of a site plan and building elevation, above six stages from land to construction">
+    <Frame label="Blueprint of a site plan and building elevation, above four stages from land to design development">
       {/* Site plan */}
       <Caption x={28} y={26}>Site plan</Caption>
       <path d="M30 48 L172 36 L188 160 L40 172 Z" pathLength={1} fill="none" stroke={ICE} strokeOpacity="0.55" strokeWidth="1.2" style={draw(shown, 0, 1100)} />
@@ -94,7 +94,7 @@ export function ArchitectureGraphic({ shown }: { shown: boolean }) {
       {/* Stages */}
       <path d="M30 236 H370" pathLength={1} stroke={SIGNAL} strokeWidth="1.5" style={draw(shown, 700, 1200)} />
       {stages.map((s, i) => {
-        const x = 30 + i * 68;
+        const x = 30 + (i * 340) / (stages.length - 1);
         return (
           <g key={s} style={rise(shown, 800 + i * 110, 4)}>
             <circle cx={x} cy="236" r="6" fill="var(--color-midnight-2)" stroke={SIGNAL} strokeWidth="1.5" />
@@ -106,7 +106,7 @@ export function ArchitectureGraphic({ shown }: { shown: boolean }) {
           </g>
         );
       })}
-      <Caption x={30} y={284}>From land to construction</Caption>
+      <Caption x={30} y={284}>From land to design development</Caption>
     </Frame>
   );
 }

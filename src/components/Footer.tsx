@@ -57,7 +57,7 @@ export function Footer() {
               {transformations.map((t) => (
                 <li key={t.id}><Link href="/#services" className="hover:text-white">{t.title.replace(" transformation", "")}</Link></li>
               ))}
-              <li><Link href="/#architecture" className="hover:text-white">Architecture</Link></li>
+              <li><Link href="/#core-services" className="hover:text-white">Architecture</Link></li>
             </ul>
           </div>
           <div>

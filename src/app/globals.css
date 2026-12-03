@@ -11,31 +11,7 @@
 }
 
 @theme {
-  --color-midnight: #050e24;
-  --color-midnight-2: #0a1838;
-  --color-cobalt: #0a3fd8;
-  --color-signal: #1c7cff;
-  --color-mist: #eef2f9;
-  --color-steel: #5b6782;
-  --color-ice: #c9d6f2;
-  --color-ink: #0c1730;
-
-  --font-display: var(--font-archivo), "FQ Extended", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-hanken), "FQ Extended", ui-sans-serif, system-ui, sans-serif;
-
-  /* One easing curve for every transition and entrance. */
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/*
- * Colour themes. Midnight (above) is the default; Royal, Graphite and Light are below.
- * Choose one in the URL with ?theme=royal, ?color=royal or #royal (?theme=midnight resets).
- * Dark themes keep a dark header and hero so the logo's white "FIRST" stays legible;
- * Light swaps in the navy-"FIRST" logo.
- */
-
-/* Royal: the logo's deep royal blue for dark surfaces, logo azure as the accent. */
-:root[data-theme="royal"] {
+  /* Royal: the logo's deep royal blue for dark surfaces, logo azure as the accent. */
   --color-midnight: #071a63;
   --color-midnight-2: #0c2680;
   --color-cobalt: #0040d0;
@@ -44,50 +20,12 @@
   --color-steel: #4f5f8a;
   --color-ice: #cfdcff;
   --color-ink: #0a1550;
-}
-/* Graphite: charcoal surfaces and warm off-white, with the logo's blue as the only colour. */
-:root[data-theme="graphite"] {
-  --color-midnight: #111317;
-  --color-midnight-2: #1a1d23;
-  --color-cobalt: #0050e0;
-  --color-signal: #1a7dff;
-  --color-mist: #f4f3ef;
-  --color-steel: #5d6068;
-  --color-ice: #d6d9e0;
-  --color-ink: #16181d;
-}
 
-/*
- * Light: a fully light version in the logo's own colours (royal #0040d0, azure #0066ee,
- * deep-royal navy text). Former dark sections become a soft logo-blue tint.
- */
-:root[data-theme="light"] {
-  --color-midnight: #eaf1ff;
-  --color-midnight-2: #dde8fd;
-  --color-cobalt: #0040d0;
-  --color-signal: #0066ee;
-  --color-mist: #f5f8ff;
-  --color-steel: #4a5878;
-  --color-ice: #41507a;
-  --color-ink: #0b1a4a;
-}
-/* Text that was white on dark surfaces turns navy there… */
-:root[data-theme="light"] :is([class*="bg-midnight"], header) {
-  --color-white: #0b1a4a;
-}
-/* …but stays white on anything filled with the logo blues (buttons, blue cards). */
-:root[data-theme="light"] :is(.bg-signal, .bg-cobalt) {
-  --color-white: #ffffff;
-}
-/* The logo's white "FIRST" needs the navy version on light surfaces. */
-.logo-on-light {
-  display: none;
-}
-:root[data-theme="light"] .logo-on-dark {
-  display: none;
-}
-:root[data-theme="light"] .logo-on-light {
-  display: block;
+  --font-display: var(--font-archivo), "FQ Extended", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hanken), "FQ Extended", ui-sans-serif, system-ui, sans-serif;
+
+  /* One easing curve for every transition and entrance. */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -180,7 +118,7 @@
   to { transform: translateX(-50%); }
 }
 .anim-logos {
-  animation: logo-marquee 80s linear infinite;
+  animation: logo-marquee 36s linear infinite;
 }
 .logo-strip:hover .anim-logos,
 .logo-strip:focus-within .anim-logos {

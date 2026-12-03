@@ -19,27 +19,84 @@ export const site = {
   linkedin: "https://www.linkedin.com/", // PLACEHOLDER: company page URL
 };
 
+/** Projects that loop in the home hero (Website Corrections, 29/11/2026). The first one carries the headline stat. */
+export const heroSlides: {
+  image: string;
+  alt: string;
+  project: string;
+  developer: string;
+  href: string;
+  /** Project logo, shown on the render; `bg` is the brand colour the logo was drawn on (white when transparent). */
+  logo: { src: string; w: number; h: number; bg?: string };
+  stat?: { value: string; label: string };
+}[] = [
+  {
+    image: "/images/hero/elevations/life-on-the-green.jpg",
+    alt: "Life on the Green: villa elevations around the clubhouse pool, Sarjapur–Attibele Road",
+    project: "Life on the Green",
+    developer: "Sowparnika Projects",
+    href: "/work/sowparnika-life-on-the-green",
+    logo: { src: "/images/logos/life-on-the-green.png", w: 200, h: 191 },
+    stat: { value: "60%", label: "inventory sold in 9 months" },
+  },
+  {
+    image: "/images/hero/elevations/euphoria-in-the-east.jpg",
+    alt: "Euphoria in the East: apartment towers in the New Whitefield",
+    project: "Euphoria in the East",
+    developer: "Sowparnika Projects",
+    href: "/work/sowparnika-euphoria-in-the-east",
+    logo: { src: "/images/logos/euphoria-in-the-east.png", w: 357, h: 113 },
+  },
+  {
+    image: "/images/hero/elevations/rhythm-of-rain.jpg",
+    alt: "Rhythm of Rain: apartment towers at dusk near Hopefarm, Whitefield",
+    project: "Rhythm of Rain",
+    developer: "Sowparnika Projects",
+    href: "/work/sowparnika-rhythm-of-rain",
+    logo: { src: "/images/logos/rhythm-of-rain.png", w: 226, h: 240, bg: "#094650" },
+  },
+  {
+    image: "/images/hero/elevations/merusri-sunscape.jpg",
+    alt: "Merusri Sunscape: boutique villa elevations at IVC Road",
+    project: "Sunscape",
+    developer: "Merusri Developers",
+    href: "/work/merusri-sunscape",
+    logo: { src: "/images/logos/merusri-sunscape.png", w: 631, h: 165, bg: "#0b595b" },
+  },
+  {
+    image: "/images/hero/elevations/peram-eco-city.jpg",
+    alt: "Peram Eco City: villa row elevations in Hoskote",
+    project: "Eco City",
+    developer: "Peram Group",
+    href: "/work/peram-eco-city",
+    logo: { src: "/images/logos/peram-eco-city.png", w: 389, h: 240, bg: "#000000" },
+  },
+];
+
 /**
  * Running labels above each home-page section, numbered in page order.
  * Keep this in step with the order in app/page.tsx.
  */
 export const sectionKickers = {
   about: ["01", "Who we are"],
-  services: ["02", "Six transformations"],
-  coreServices: ["03", "Architecture, strategy, execution"],
-  work: ["04", "Selected work"],
-  network: ["05", "Partners"],
-  approach: ["06", "Method"],
-  achievements: ["07", "Results"],
-  leadership: ["08", "People"],
-  contact: ["09", "Contact"],
+  work: ["02", "Selected work"],
+  campaigns: ["03", "Campaigns"],
+  services: ["04", "Six transformations"],
+  coreServices: ["05", "Architecture, strategy, execution"],
+  network: ["06", "Partners"],
+  approach: ["07", "Method"],
+  achievements: ["08", "Results"],
+  codeName: ["09", "Code name"],
+  leadership: ["10", "People"],
+  contact: ["11", "Contact"],
 } as const;
 
 export const navigation = [
   { label: "About", href: "/#about" },
+  { label: "Work", href: "/#work" },
+  { label: "Campaigns", href: "/#campaigns" },
   { label: "What we do", href: "/#services" },
   { label: "Core services", href: "/#core-services" },
-  { label: "Work", href: "/#work" },
   { label: "Approach", href: "/#approach" },
   { label: "Leadership", href: "/leadership" },
   { label: "Insights", href: "/insights" },
@@ -168,14 +225,6 @@ export const architecture = {
       title: "Design development and technical coordination",
       items: ["Finalisation of floor plans, sections and elevations", "Façade composition, materials and architectural elements", "Coordination with structural and MEP consultants", "Resolution of design interfaces and typical details", "Alignment of design decisions with cost and feasibility objectives"],
     },
-    {
-      title: "Statutory and construction documentation",
-      items: ["Coordination of architectural drawings for statutory submissions", "Liaison with appointed approval consultants", "Good-for-Construction (GFC) architectural drawings", "Door, window, flooring, kitchen and toilet details", "Ceiling, staircase, core and façade details, as applicable", "Typical construction and enlarged architectural details"],
-    },
-    {
-      title: "Construction-stage design coordination",
-      items: ["Architectural clarifications for the project team", "Review of execution-related design queries", "Coordination of agreed revisions arising from site conditions", "Coordination with architectural, structural and MEP consultants"],
-    },
   ],
 };
 
@@ -208,6 +257,12 @@ export type Project = {
   facts?: { label: string; value: string }[];
   impact?: string[];
   metric?: { value: string; label: string };
+  /** Project logo, shown in place of the name where space allows (cards, achievements). */
+  logo?: { src: string; w: number; h: number };
+  /** Key figures shown in a row under the case-study header. */
+  stats?: { value: string; label: string }[];
+  /** How the project's positioning and communication evolved, stage by stage. */
+  journey?: { title: string; intro: string[]; lead?: string; stages: { title: string; body: string }[] };
   /** Visual case study shown below the write-up, in order (mirrors the Behance layout). */
   story?: StoryBlock[];
 };
@@ -226,21 +281,51 @@ export const projects: Project[] = [
     slug: "sowparnika-life-on-the-green",
     name: "Life on the Green",
     developer: "Sowparnika Projects",
-    location: "Bengaluru",
+    location: "Sarjapura–Attibele, Bengaluru",
     type: "Launch",
     image: "/images/projects/life-on-the-green.jpg",
     link: "https://www.behance.net/gallery/232834009/Life-on-the-green",
-    headline: "Sold out in nine months, with prices up 57% along the way.",
+    logo: { src: "/images/logos/life-on-the-green.png", w: 200, h: 191 },
+    // Case study per Website Corrections (29/11/2026).
+    headline: "Premium villa development. 60% of the total project inventory sold in just 9 months.",
     summary:
-      "We designed and ran the complete launch: positioning, communication, the digital ecosystem, sales enablement and an integrated campaign rollout. It became one of the brand’s most successful launches.",
-    scope: ["Brand positioning", "GTM strategy", "Digital launch", "Campaign architecture", "Sales enablement"],
-    impact: [
-      "100% inventory absorption within 9 months",
-      "Average selling price raised from ₹1.50 Cr to ₹2.54 Cr over the sales lifecycle",
-      "57% appreciation in unit value",
-      "Price benchmark lifted from ₹7,000 to ₹11,000 per sq. ft.",
+      "We took Life on the Green to market end to end: go-to-market strategy and product positioning, media planning and buying, digital and performance campaigns, outdoor and brand communications, and the structure of the sales and presales process.",
+    scope: [
+      "Go-to-market strategy and product positioning",
+      "Media planning and buying",
+      "Digital marketing and performance campaigns",
+      "Outdoor and brand communications",
+      "Sales and presales process structuring",
     ],
-    metric: { value: "100%", label: "sold in 9 months" },
+    facts: [
+      { label: "Developer", value: "Sowparnika Projects" },
+      { label: "Project", value: "Life on the Green" },
+      { label: "Location", value: "Sarjapura–Attibele" },
+      { label: "Development", value: "8.2 acres" },
+      { label: "Inventory", value: "122 villas" },
+      { label: "Configuration", value: "5 BHK" },
+      { label: "Built-up area", value: "2,094–3,113 sq. ft." },
+    ],
+    stats: [
+      { value: "60%", label: "Total project inventory sold in just 9 months" },
+      { value: "122", label: "Villas in the development" },
+      { value: "₹1.58–2.30 Cr", label: "Pricing evolution communicated" },
+    ],
+    journey: {
+      title: "From affordable housing to premium villa living",
+      intro: [
+        "Sowparnika’s entry into Bengaluru’s premium villa segment presented a significant perception challenge. Our strategy was to establish a distinct luxury identity through the LUXE positioning.",
+        "We introduced NATURO VILLA LIVING, inspired by nature, with a bird-themed brand narrative and the Sparrow-inspired project manifesto.",
+      ],
+      lead: "The communication evolved through these strategic stages:",
+      stages: [
+        { title: "Your villa. Your land.", body: "Establishing individual land ownership as the key differentiator." },
+        { title: "Big villa life. At not-so-big prices.", body: "Driving consumer acceptance through spacious 5 BHK living and value positioning." },
+        { title: "Discover endless. Infinite luxury.", body: "Elevating premium perception and communicating price appreciation from ₹1.58 Cr to ₹1.75 Cr and subsequently ₹2.30 Cr." },
+        { title: "Luxury is a way of life.", body: "The final campaign elevated Life on the Green into a premium luxury lifestyle proposition, communicating the revised pricing of ₹2.30 Cr onwards and reinforcing its position as a desirable villa address in the Sarjapura–Attibele micro-market." },
+      ],
+    },
+    metric: { value: "60%", label: "sold in 9 months" },
   },
   {
     slug: "sowparnika-euphoria-in-the-east",
@@ -249,6 +334,7 @@ export const projects: Project[] = [
     location: "Whitefield, East Bengaluru",
     type: "Launch",
     image: "/images/projects/euphoria-in-the-east.jpg",
+    logo: { src: "/images/logos/euphoria-in-the-east.png", w: 357, h: 113 },
     link: "https://www.behance.net/gallery/233068295/Euphoria-In-the-East",
     headline: "Turning an unfamiliar corridor into a destination buyers asked for by name.",
     summary:
@@ -748,25 +834,19 @@ export const clientLogos: { name: string; src: string; w: number; h: number; tal
   { name: "Peram Group", src: "/images/clients/peram.png", w: 411, h: 144 },
   { name: "Axis Capstone", src: "/images/clients/axis.png", w: 196, h: 144, tall: true },
   { name: "ELV Projects", src: "/images/clients/elv.png", w: 131, h: 144, tall: true },
-  { name: "Emerge Projects", src: "/images/clients/emerge.png", w: 513, h: 144 },
-  { name: "Maloo Group", src: "/images/clients/maloo.png", w: 164, h: 144, tall: true },
-  { name: "The Prodigies International School", src: "/images/clients/prodigies.png", w: 494, h: 77 },
-  { name: "Vito", src: "/images/clients/vito.png", w: 404, h: 144 },
-  { name: "Floorzy Makeover", src: "/images/clients/floorzy.png", w: 416, h: 144 },
-  { name: "Leathercraft", src: "/images/clients/leathercraft.png", w: 215, h: 144, tall: true },
-  { name: "Karmy", src: "/images/clients/karmy.png", w: 259, h: 144, tall: true },
-  { name: "Mysimbha", src: "/images/clients/mysimbha.png", w: 659, h: 144 },
+  { name: "WONE 8 Estates", src: "/images/clients/wone8-estates.png", w: 480, h: 282, tall: true },
 ];
 
 /** Organisations the leadership team has worked with in earlier roles (from the deck bios). */
-export const leadershipExperience = [
-  "Prestige Group",
-  "Mantri Developers",
-  "Capstone Life",
-  "Nitesh Estates",
-  "Vaishnavi Group",
-  "Sowparnika Projects",
-  "Merusri Developers",
+/** Builders the leadership team has worked with, shown as logos (taken from each builder's website). */
+export const leadershipExperience: { name: string; logo: { src: string; w: number; h: number } }[] = [
+  { name: "Prestige Group", logo: { src: "/images/logos/builders/prestige.svg", w: 133, h: 164 } },
+  { name: "Mantri Developers", logo: { src: "/images/clients/mantri.png", w: 98, h: 73 } },
+  { name: "Capstone Life", logo: { src: "/images/logos/builders/capstone-life.svg", w: 750, h: 194 } },
+  { name: "Nitesh Estates", logo: { src: "/images/logos/builders/nitesh.png", w: 460, h: 160 } },
+  { name: "Vaishnavi Group", logo: { src: "/images/logos/builders/vaishnavi.png", w: 399, h: 82 } },
+  { name: "Sowparnika Projects", logo: { src: "/images/clients/sowparnika.png", w: 237, h: 144 } },
+  { name: "Merusri Developers", logo: { src: "/images/clients/merusri.svg", w: 244, h: 76 } },
 ];
 
 export const leaders = [
@@ -803,9 +883,9 @@ export const leaders = [
 ];
 
 export const achievements = [
-  { value: "100%", label: "inventory absorbed in 9 months", project: "Life on the Green" },
-  { value: "₹7,000 → ₹11,000", label: "per sq. ft. price benchmark over the sales lifecycle", project: "Life on the Green" },
-  { value: "₹1.50 Cr → ₹2.54 Cr", label: "average selling price", project: "Life on the Green" },
+  { value: "60%", label: "inventory sold in just 9 months", project: "Life on the Green" },
+  { value: "122", label: "villas across the development", project: "Life on the Green" },
+  { value: "₹1.58 Cr → ₹2.30 Cr", label: "pricing evolution communicated", project: "Life on the Green" },
   { value: "95%", label: "inventory absorbed within two years", project: "Euphoria in the East" },
   { value: "4,000+", label: "qualified enquiries for an unfamiliar location", project: "Euphoria in the East" },
   { value: "₹73 L → ₹81 L", label: "flagship 2 BHK starting price", project: "Euphoria in the East" },
@@ -849,10 +929,10 @@ export const insights = [
     date: "2026-07-21",
     readTime: "5 min read",
     image: "/images/projects/life-on-the-green.jpg",
-    excerpt: "A launch price is a starting point, not a promise. How a planned escalation strategy lifted one project’s benchmark from ₹7,000 to ₹11,000 per sq. ft.",
+    excerpt: "A launch price is a starting point, not a promise. How a planned escalation strategy moved one villa project from ₹1.58 Cr to ₹2.30 Cr.",
     body: [
       "Too many projects are priced once and defended for years. A planned escalation strategy treats price as a signal of demand: it rewards early buyers, creates urgency and captures value as the project proves itself.",
-      "At Life on the Green, inventory was fully absorbed in nine months while the average selling price rose from ₹1.50 Cr to ₹2.54 Cr. The per-square-foot benchmark moved from ₹7,000 to ₹11,000, a 57% increase.",
+      "At Life on the Green, 60% of the inventory sold in nine months while the communicated price moved from ₹1.58 Cr to ₹1.75 Cr and then ₹2.30 Cr onwards, each step carried by its own campaign.",
       "That only works when marketing, sales and pricing are run as one system: demand generation feeds the sales team, conversion data informs the next price step, and communication tells buyers why the project is worth more today than it was yesterday.",
     ],
   },
