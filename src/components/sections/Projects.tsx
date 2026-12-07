@@ -120,6 +120,7 @@ export function ProjectCard({ project: p, priority, compact }: { project: Projec
         />
         {p.metric ? (
           <div className={`absolute left-3 top-3 rounded-2xl bg-midnight px-3.5 py-2.5 text-white md:left-4 md:top-4 md:px-4 md:py-3 ${compact ? "hidden sm:block" : ""}`}>
+            {p.metric.kicker ? <p className="mb-1.5 text-[0.7rem] font-semibold uppercase tracking-wide text-ice/70">{p.metric.kicker}</p> : null}
             <p className="font-display text-xl font-semibold tabular-nums leading-none md:text-2xl [font-stretch:115%]">{p.metric.value}</p>
             <p className="mt-1 text-xs text-ice/80">{p.metric.label}</p>
           </div>

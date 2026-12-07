@@ -112,10 +112,10 @@
   animation: reveal-img 0.5s var(--ease-out-expo) both;
 }
 
-/* Client logo strip: two identical sets slide left by one set's width, so the loop is seamless. */
+/* Client logo strip: two identical sets slide right (left to right) by one set's width, so the loop is seamless. */
 @keyframes logo-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
 .anim-logos {
   animation: logo-marquee 36s linear infinite;

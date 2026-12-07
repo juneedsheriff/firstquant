@@ -55,6 +55,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           {p.metric ? (
             <div className="rounded-2xl border border-white/10 bg-white/5 px-7 py-5 lg:col-span-4 lg:col-start-9">
+              {p.metric.kicker ? <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-ice/70">{p.metric.kicker}</p> : null}
               <p className="font-display text-4xl font-semibold tabular-nums tracking-tight md:text-5xl [font-stretch:118%]">{p.metric.value}</p>
               <p className="mt-1 text-ice/80">{p.metric.label}</p>
             </div>
@@ -136,14 +137,19 @@ export default async function ProjectPage({ params }: Props) {
             {p.impact ? (
               <>
                 <h2 className="display-md mt-10 md:mt-14 text-ink">Business impact</h2>
-                <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
-                  {p.impact.map((x) => (
-                    <li key={x} className="flex gap-4 py-5 text-lg text-ink">
-                      <span aria-hidden="true" className="mt-2.5 size-2 shrink-0 rounded-full bg-signal" />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
+                {/* A single impact statement reads as a paragraph; several read as a list. */}
+                {p.impact.length === 1 ? (
+                  <p className="mt-4 text-lg leading-relaxed text-steel">{p.impact[0]}</p>
+                ) : (
+                  <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+                    {p.impact.map((x) => (
+                      <li key={x} className="flex gap-4 py-5 text-lg text-ink">
+                        <span aria-hidden="true" className="mt-2.5 size-2 shrink-0 rounded-full bg-signal" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </>
             ) : null}
           </div>

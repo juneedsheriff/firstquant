@@ -1,7 +1,7 @@
-import Image from "next/image";
+import { ZoomableImage } from "./ZoomableImage";
 import type { StoryBlock } from "@/lib/content";
 
-/** Visual case study: images, text and video blocks in the order they appear on the project's Behance page. */
+/** Visual case study: images, text and video blocks in the order they appear on the project's Behance page. Images fit one screen and enlarge on click. */
 export function ProjectStory({ blocks, name }: { blocks: StoryBlock[]; name: string }) {
   let n = 0;
   return (
@@ -19,16 +19,15 @@ export function ProjectStory({ blocks, name }: { blocks: StoryBlock[]; name: str
                 {block.images.map((img) => {
                   n += 1;
                   return (
-                    <Image
+                    <ZoomableImage
                       key={img.src}
                       src={img.src}
                       alt={img.alt ?? `${name}, image ${n}`}
-                      width={img.w}
-                      height={img.h}
+                      w={img.w}
+                      h={img.h}
                       sizes={count === 1 ? "(min-width: 1024px) 64rem, 100vw" : "(min-width: 1024px) 22rem, (min-width: 768px) 50vw, 100vw"}
                       // Small single images stay near their real size instead of stretching and blurring.
-                      style={count === 1 ? { maxWidth: Math.round(img.w * 1.25) } : undefined}
-                      className="mx-auto h-auto w-full rounded-2xl bg-mist md:rounded-xl"
+                      maxWidth={count === 1 ? Math.round(img.w * 1.25) : undefined}
                     />
                   );
                 })}

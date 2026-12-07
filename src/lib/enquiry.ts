@@ -11,8 +11,8 @@ export const projectStages = [
   "Land or feasibility stage",
   "Design and approvals",
   "Pre-launch",
-  "Launched, needs acceleration",
-  "Repositioning an existing project",
+  "Launch: go to market",
+  "Sustenance project: refresh campaign",
 ] as const;
 
 export type EnquiryPayload = {
