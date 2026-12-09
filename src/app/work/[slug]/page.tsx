@@ -55,6 +55,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           {p.metric ? (
             <div className="rounded-2xl border border-white/10 bg-white/5 px-7 py-5 lg:col-span-4 lg:col-start-9">
+              {p.metric.kicker ? <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-ice/70">{p.metric.kicker}</p> : null}
               <p className="font-display text-4xl font-semibold tabular-nums tracking-tight md:text-5xl [font-stretch:118%]">{p.metric.value}</p>
               <p className="mt-1 text-ice/80">{p.metric.label}</p>
             </div>
@@ -65,8 +66,8 @@ export default async function ProjectPage({ params }: Props) {
       <article className="bg-mist py-12 md:py-16">
         {p.stats ? (
           <div className="container-fq mb-10 md:mb-14">
-            <p className="text-sm font-semibold text-cobalt">Commercial achievement</p>
-            <dl className="mt-4 grid gap-px overflow-hidden rounded-2xl bg-ink/10 sm:grid-cols-3">
+            <p className="text-sm font-semibold text-cobalt">{p.statsTitle ?? "Commercial achievement"}</p>
+            <dl className={`mt-4 grid gap-px overflow-hidden rounded-2xl bg-ink/10 ${p.stats.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
               {p.stats.map((s) => (
                 <div key={s.label} className="bg-white p-6 md:p-8">
                   <dd className="font-display text-4xl font-semibold tabular-nums tracking-tight text-ink [font-stretch:115%] md:text-5xl">{s.value}</dd>
@@ -74,6 +75,7 @@ export default async function ProjectPage({ params }: Props) {
                 </div>
               ))}
             </dl>
+            {p.statsNote ? <p className="mt-3 text-sm text-steel">{p.statsNote}</p> : null}
           </div>
         ) : null}
         <div className="container-fq grid gap-10 md:gap-14 lg:grid-cols-12">
@@ -89,6 +91,16 @@ export default async function ProjectPage({ params }: Props) {
               <>
                 <h2 className="display-md mt-10 text-ink md:mt-14">Project transformation journey</h2>
                 <p className="mt-3 font-display text-xl font-semibold text-cobalt [font-stretch:112%]">{p.journey.title}</p>
+                {p.journey.challenge ? (
+                  <>
+                    <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-ink">The market challenge</h3>
+                    <div className="mt-3 space-y-4 text-lg leading-relaxed text-steel">
+                      {p.journey.challenge.map((x) => (
+                        <p key={x.slice(0, 24)}>{x}</p>
+                      ))}
+                    </div>
+                  </>
+                ) : null}
                 <div className="mt-4 space-y-4 text-lg leading-relaxed text-steel">
                   {p.journey.intro.map((x) => (
                     <p key={x.slice(0, 24)}>{x}</p>
@@ -106,6 +118,12 @@ export default async function ProjectPage({ params }: Props) {
                     </li>
                   ))}
                 </ol>
+                {p.journey.outcome ? (
+                  <>
+                    <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-ink">The transformation</h3>
+                    <p className="mt-3 text-lg leading-relaxed text-steel">{p.journey.outcome}</p>
+                  </>
+                ) : null}
               </>
             ) : null}
 
@@ -119,14 +137,19 @@ export default async function ProjectPage({ params }: Props) {
             {p.impact ? (
               <>
                 <h2 className="display-md mt-10 md:mt-14 text-ink">Business impact</h2>
-                <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
-                  {p.impact.map((x) => (
-                    <li key={x} className="flex gap-4 py-5 text-lg text-ink">
-                      <span aria-hidden="true" className="mt-2.5 size-2 shrink-0 rounded-full bg-signal" />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
+                {/* A single impact statement reads as a paragraph; several read as a list. */}
+                {p.impact.length === 1 ? (
+                  <p className="mt-4 text-lg leading-relaxed text-steel">{p.impact[0]}</p>
+                ) : (
+                  <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+                    {p.impact.map((x) => (
+                      <li key={x} className="flex gap-4 py-5 text-lg text-ink">
+                        <span aria-hidden="true" className="mt-2.5 size-2 shrink-0 rounded-full bg-signal" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </>
             ) : null}
           </div>

@@ -26,7 +26,7 @@ export function Hero() {
       <div className="container-fq grid gap-8 pb-10 pt-24 md:gap-10 md:pt-28 lg:h-[100svh] lg:min-h-[38rem] lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-8 lg:pt-24">
         <div className="lg:col-span-7">
           <p className="anim-rise mb-4 max-w-md text-[0.95rem] leading-relaxed text-ice/70 md:mb-5" style={{ animationDelay: "0ms" }}>
-            Strategic growth partners for real estate developers. The transformation vertical of Brim First, based in Bengaluru.
+            Bengaluru-based Real Estate Transformation &amp; Strategic Growth Partner for Builders &amp; Developers.
           </p>
           <h1 id="hero-title" className="display-xl text-[clamp(2.4rem,min(6vw,8.5svh),6.25rem)]">
             <span className="anim-rise block" style={{ animationDelay: "60ms" }}>

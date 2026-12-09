@@ -3,7 +3,7 @@ import { clientLogos } from "@/lib/content";
 
 /** Logos of the developers and brands we've worked with, sliding continuously below the hero. */
 export function ClientLogos() {
-  // Two identical sets: the track slides left by exactly one set, then repeats without a jump.
+  // Two identical sets: the track slides right by exactly one set, then repeats without a jump.
   const sets = [0, 1];
   return (
     <section aria-label="Brands we have transformed" className="logo-strip border-b border-ink/10 bg-white">
@@ -18,17 +18,19 @@ export function ClientLogos() {
                   <li
                     key={logo.name}
                     // Compact marks get more height so they balance against wide wordmarks.
-                    className={`flex w-36 shrink-0 items-center justify-center md:w-44 ${logo.tall ? "h-16 md:h-[4.5rem]" : "h-12 md:h-14"}`}
+                    className={`flex shrink-0 items-center justify-center ${
+                      logo.big ? "h-20 w-40 md:h-24 md:w-52" : logo.tall ? "h-16 w-36 md:h-[4.5rem] md:w-44" : "h-12 w-36 md:h-14 md:w-44"
+                    }`}
                   >
                     <Image
                       src={logo.src}
                       alt={set === 1 ? "" : logo.name}
                       width={logo.w}
                       height={logo.h}
-                      sizes="176px"
+                      sizes="208px"
                       // Small files; load up front so logos never pop in mid-slide.
                       loading="eager"
-                      className="max-h-full w-auto max-w-full object-contain"
+                      className={`max-h-full w-auto max-w-full object-contain ${logo.big ? "h-full" : ""}`}
                     />
                   </li>
                 ))}

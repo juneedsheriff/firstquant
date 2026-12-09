@@ -23,7 +23,7 @@ export function About() {
             </h2>
             <div className="mt-10 grid gap-8 text-lg leading-relaxed text-steel md:grid-cols-2">
               <p>
-                First Quant is the real estate transformation vertical of Brim First, created to redefine how
+                First Quant works with developers at both project and organizational levels, to redefine how
                 projects are envisioned, positioned, launched and scaled.
               </p>
               <p>

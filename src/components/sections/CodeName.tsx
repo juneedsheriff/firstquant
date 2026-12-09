@@ -1,10 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
 import { Kicker } from "../SectionHeading";
 import { EnquiryLink } from "../EnquiryLink";
 import { ArrowIcon, buttonStyles } from "../Button";
+import { CodeNameTeasers } from "../CodeNameTeasers";
 
-/** Code Name section (Website Corrections, 29/11/2026), with Euphoria in the East's code name as the example. */
+/** Code Name section (Website Corrections, 29/11/2026), with our code-name teasers on a loop (Website Corrections 2). */
 export function CodeName() {
   return (
     <section id="code-name" aria-labelledby="code-name-title" className="bg-midnight py-16 text-white md:py-24">
@@ -25,24 +24,9 @@ export function CodeName() {
           </div>
         </div>
 
-        <figure className="lg:col-span-4 lg:col-start-9">
-          <Link href="/work/sowparnika-euphoria-in-the-east" className="group block">
-            <div className="relative mx-auto aspect-[445/632] max-h-[30rem] overflow-hidden rounded-2xl">
-              <Image
-                src="/images/hero/euphoria-in-the-east.jpg"
-                alt="#CODENAME The New Whitefield is rising: the code-name campaign for Euphoria in the East"
-                fill
-                sizes="(min-width: 1024px) 30vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="mt-4 text-sm leading-relaxed text-ice/75">
-              <span className="font-semibold text-white">“The New Whitefield is Rising.”</span> Our code name for
-              Euphoria in the East was later reflected in several developers’ communication across the corridor.{" "}
-              <span className="font-semibold text-white underline-offset-4 group-hover:underline">See the project</span>
-            </figcaption>
-          </Link>
-        </figure>
+        <div className="lg:col-span-4 lg:col-start-9">
+          <CodeNameTeasers />
+        </div>
       </div>
     </section>
   );

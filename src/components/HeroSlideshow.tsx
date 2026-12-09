@@ -68,6 +68,9 @@ export function HeroSlideshow() {
         <Link href={slide.href} className="group flex min-w-0 items-center gap-4">
           {slide.stat ? (
             <span className="min-w-0">
+              {slide.stat.kicker ? (
+                <span className="block text-xs font-semibold uppercase tracking-wide text-ice/70">{slide.stat.kicker}</span>
+              ) : null}
               <span className="block text-base font-bold leading-snug text-white md:text-lg">
                 <span className="font-display text-2xl tabular-nums [font-stretch:115%] md:text-3xl">{slide.stat.value}</span>{" "}
                 {slide.stat.label}
